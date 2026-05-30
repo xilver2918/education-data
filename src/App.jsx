@@ -33,7 +33,7 @@ const demoScenarios = [
     badge: "베트남어 · 구로구 · 학교 미입학",
     languageTab: "Tiếng Việt",
     freeText:
-      "베트남에서 온 15세 학생이고 구로구에 살아요. 한국어를 전혀 못 하고 아직 학교에 안 갔어요.",
+      "학교에 가려면 어디에 먼저 물어봐야 하는지 모르겠어요. 한국어를 배우면서 입학 절차도 같이 안내받고 싶고, 부모님이 이해할 수 있게 설명해줄 수 있는 곳이 필요해요.",
     user: {
       region: "구로구",
       age: "15",
@@ -53,7 +53,7 @@ const demoScenarios = [
     badge: "중국어 · 영등포구 · 진로상담",
     languageTab: "中文",
     freeText:
-      "중국어를 사용하는 17세 학생이고 영등포구에 살아요. 일반학교에 다니고 진로 상담과 보호자 안내가 필요해요.",
+      "앞으로 어떤 진로를 선택해야 할지 상담받고 싶어요. 부모님도 한국 학교생활이나 진로 선택 과정을 잘 몰라서 함께 안내받을 수 있는 곳이 있으면 좋겠어요.",
     user: {
       region: "영등포구",
       age: "17",
@@ -73,7 +73,7 @@ const demoScenarios = [
     badge: "러시아어 · 금천구 · 입학 상담",
     languageTab: "Русский",
     freeText:
-      "러시아어를 사용하는 12세 학생이고 금천구에 살아요. 입국한 지 한 달이 안 됐고 초등학교 입학 상담과 상담기관 안내가 필요해요.",
+      "초등학교에 들어가려면 어떤 절차를 거쳐야 하는지 알고 싶어요. 새로운 환경에 적응하는 것도 걱정돼서 입학 상담과 함께 심리·생활 상담을 받을 수 있는 기관을 알고 싶어요.",
     user: {
       region: "금천구",
       age: "12",
@@ -98,6 +98,166 @@ const onboardingOptions = {
   enrollmentStatus: ["한국 학교 미입학", "일반학교 재학 중", "전학 준비 중", "확인 필요"],
   guardianKorean: ["어려움", "보통", "가능", "확인 필요"],
   commuteLimit: ["같은 자치구", "같은 교육지원청 관할", "서울 내 이동 가능"],
+};
+
+const optionLabelCopy = {
+  한국어: {},
+  English: {
+    구로구: "Guro-gu",
+    영등포구: "Yeongdeungpo-gu",
+    금천구: "Geumcheon-gu",
+    "서울 남부권역": "Southern Seoul area",
+    초등: "Elementary",
+    중등: "Middle",
+    고등: "High",
+    전체: "All",
+    베트남어: "Vietnamese",
+    중국어: "Chinese",
+    러시아어: "Russian",
+    영어: "English",
+    한국어: "Korean",
+    "전혀 못함": "Not at all",
+    초급: "Basic",
+    "일상 대화 가능": "Intermediate",
+    가능: "Able",
+    "1개월 이내": "Within 1 month",
+    "3개월 이내": "Within 3 months",
+    "6개월 이상": "6 months or more",
+    "확인 필요": "Need to check",
+    "한국 학교 미입학": "Not enrolled in a Korean school",
+    "일반학교 재학 중": "Currently enrolled in a regular school",
+    "전학 준비 중": "Preparing to transfer",
+    어려움: "Difficult",
+    보통: "Moderate",
+    "같은 자치구": "Same district",
+    "같은 교육지원청 관할": "Same education-office jurisdiction",
+    "서울 내 이동 가능": "Can travel within Seoul",
+    입학절차: "Admission procedure",
+    한국어교육: "Korean language education",
+    통번역: "Interpretation and translation",
+    "보호자 안내": "Guardian guidance",
+    상담: "Counseling",
+    진로상담: "Career counseling",
+    가족지원: "Family support",
+    "필요한 도움": "needed support",
+  },
+  中文: {
+    구로구: "Guro-gu",
+    영등포구: "Yeongdeungpo-gu",
+    금천구: "Geumcheon-gu",
+    "서울 남부권역": "首尔南部区域",
+    초등: "小学",
+    중등: "初中",
+    고등: "高中",
+    전체: "全部",
+    베트남어: "越南语",
+    중국어: "中文",
+    러시아어: "俄语",
+    영어: "英语",
+    한국어: "韩语",
+    "전혀 못함": "完全不会",
+    초급: "基础",
+    "일상 대화 가능": "中等",
+    가능: "可以沟通",
+    "1개월 이내": "1个月以内",
+    "3개월 이내": "3个月以内",
+    "6개월 이상": "6个月以上",
+    "확인 필요": "需要确认",
+    "한국 학교 미입학": "尚未进入韩国学校",
+    "일반학교 재학 중": "正在普通学校就读",
+    "전학 준비 중": "准备转学",
+    어려움: "困难",
+    보통: "普通",
+    "같은 자치구": "同一自治区域",
+    "같은 교육지원청 관할": "同一教育支援厅管辖",
+    "서울 내 이동 가능": "可在首尔市内移动",
+    입학절차: "入学手续",
+    한국어교육: "韩语教育",
+    통번역: "口译和翻译",
+    "보호자 안내": "监护人指导",
+    상담: "咨询",
+    진로상담: "职业与升学咨询",
+    가족지원: "家庭支持",
+    "필요한 도움": "需要的帮助",
+  },
+  "Tiếng Việt": {
+    구로구: "Guro-gu",
+    영등포구: "Yeongdeungpo-gu",
+    금천구: "Geumcheon-gu",
+    "서울 남부권역": "Khu vực Nam Seoul",
+    초등: "Tiểu học",
+    중등: "Trung học cơ sở",
+    고등: "Trung học phổ thông",
+    전체: "Tất cả",
+    베트남어: "Tiếng Việt",
+    중국어: "Tiếng Trung",
+    러시아어: "Tiếng Nga",
+    영어: "Tiếng Anh",
+    한국어: "Tiếng Hàn",
+    "전혀 못함": "Không biết tiếng Hàn",
+    초급: "Cơ bản",
+    "일상 대화 가능": "Trung bình",
+    가능: "Có thể giao tiếp",
+    "1개월 이내": "Trong vòng 1 tháng",
+    "3개월 이내": "Trong vòng 3 tháng",
+    "6개월 이상": "Từ 6 tháng trở lên",
+    "확인 필요": "Cần xác nhận",
+    "한국 학교 미입학": "Chưa nhập học tại trường Hàn Quốc",
+    "일반학교 재학 중": "Đang học trường phổ thông",
+    "전학 준비 중": "Đang chuẩn bị chuyển trường",
+    어려움: "Khó khăn",
+    보통: "Bình thường",
+    "같은 자치구": "Cùng quận",
+    "같은 교육지원청 관할": "Cùng khu vực quản lý của phòng giáo dục",
+    "서울 내 이동 가능": "Có thể di chuyển trong Seoul",
+    입학절차: "Thủ tục nhập học",
+    한국어교육: "Giáo dục tiếng Hàn",
+    통번역: "Thông phiên dịch",
+    "보호자 안내": "Hướng dẫn phụ huynh",
+    상담: "Tư vấn",
+    진로상담: "Tư vấn hướng nghiệp",
+    가족지원: "Hỗ trợ gia đình",
+    "필요한 도움": "hỗ trợ cần thiết",
+  },
+  Русский: {
+    구로구: "Guro-gu",
+    영등포구: "Yeongdeungpo-gu",
+    금천구: "Geumcheon-gu",
+    "서울 남부권역": "Южный район Сеула",
+    초등: "Начальная школа",
+    중등: "Средняя школа",
+    고등: "Старшая школа",
+    전체: "Все",
+    베트남어: "Вьетнамский",
+    중국어: "Китайский",
+    러시아어: "Русский",
+    영어: "Английский",
+    한국어: "Корейский",
+    "전혀 못함": "Совсем не говорит по-корейски",
+    초급: "Базовый",
+    "일상 대화 가능": "Средний",
+    가능: "Может общаться",
+    "1개월 이내": "В течение 1 месяца",
+    "3개월 이내": "В течение 3 месяцев",
+    "6개월 이상": "6 месяцев и более",
+    "확인 필요": "Нужно уточнить",
+    "한국 학교 미입학": "Не зачислен в корейскую школу",
+    "일반학교 재학 중": "Учится в обычной школе",
+    "전학 준비 중": "Готовится к переводу",
+    어려움: "Сложно",
+    보통: "Средне",
+    "같은 자치구": "Тот же район",
+    "같은 교육지원청 관할": "Та же юрисдикция управления образования",
+    "서울 내 이동 가능": "Можно перемещаться по Сеулу",
+    입학절차: "Процедура поступления",
+    한국어교육: "Обучение корейскому языку",
+    통번역: "Устный и письменный перевод",
+    "보호자 안내": "Информация для родителей",
+    상담: "Консультация",
+    진로상담: "Профориентационная консультация",
+    가족지원: "Семейная поддержка",
+    "필요한 도움": "необходимая помощь",
+  },
 };
 
 const helpOptions = ["입학절차", "한국어교육", "통번역", "보호자 안내", "상담", "진로상담", "가족지원"];
@@ -778,6 +938,7 @@ function InputScreen({
             label={t.onboardingLabels.region}
             value={user.region}
             options={onboardingOptions.region}
+            selectedLanguage={selectedLanguage}
             onChange={(value) => updateUserField("region", value)}
           />
           <div className="grid grid-cols-2 gap-3">
@@ -793,6 +954,7 @@ function InputScreen({
               label={t.onboardingLabels.schoolLevel}
               value={user.schoolLevel}
               options={onboardingOptions.schoolLevel}
+              selectedLanguage={selectedLanguage}
               onChange={(value) => updateUserField("schoolLevel", value)}
             />
           </div>
@@ -800,12 +962,14 @@ function InputScreen({
             label={t.onboardingLabels.language}
             value={user.language}
             options={onboardingOptions.language}
+            selectedLanguage={selectedLanguage}
             onChange={(value) => updateUserField("language", value)}
           />
           <SelectInput
             label={t.onboardingLabels.koreanLevel}
             value={user.koreanLevel}
             options={onboardingOptions.koreanLevel}
+            selectedLanguage={selectedLanguage}
             onChange={(value) => updateUserField("koreanLevel", value)}
           />
           <div className="grid grid-cols-2 gap-3">
@@ -813,12 +977,14 @@ function InputScreen({
               label={t.onboardingLabels.entryPeriod}
               value={user.entryPeriod}
               options={onboardingOptions.entryPeriod}
+              selectedLanguage={selectedLanguage}
               onChange={(value) => updateUserField("entryPeriod", value)}
             />
             <SelectInput
               label={t.onboardingLabels.enrollmentStatus}
               value={user.enrollmentStatus}
               options={onboardingOptions.enrollmentStatus}
+              selectedLanguage={selectedLanguage}
               onChange={(value) => updateUserField("enrollmentStatus", value)}
             />
           </div>
@@ -826,12 +992,14 @@ function InputScreen({
             label={t.onboardingLabels.guardianKorean}
             value={user.guardianKorean}
             options={onboardingOptions.guardianKorean}
+            selectedLanguage={selectedLanguage}
             onChange={(value) => updateUserField("guardianKorean", value)}
           />
           <SelectInput
             label={t.onboardingLabels.commuteLimit}
             value={user.commuteLimit}
             options={onboardingOptions.commuteLimit}
+            selectedLanguage={selectedLanguage}
             onChange={(value) => updateUserField("commuteLimit", value)}
           />
         </div>
@@ -896,7 +1064,7 @@ function InputScreen({
                 {field === "needs" ? t.chatTitle : t.onboardingLabels[field]}
               </span>
               <span className="max-w-[210px] text-right text-[13px] font-medium leading-5 text-[#1F2937]">
-                {field === "needs" ? (reviewUser.needs ?? []).join(", ") : reviewUser[field]}
+                {formatReviewFieldValue(field, reviewUser, selectedLanguage)}
               </span>
             </div>
           ))}
@@ -1041,6 +1209,7 @@ function RouteCard({ route, label, user, selectedLanguage, t, secondary = false 
             {label}
           </span>
           <h3 className="mt-2.5 text-[18px] font-bold leading-snug tracking-[-0.025em] text-[#0E2841]">{route.name}</h3>
+          <InstitutionAltName name={route.name} selectedLanguage={selectedLanguage} />
         </div>
         <School className="h-5 w-5 flex-none text-[#0E2841]" />
       </div>
@@ -1099,6 +1268,7 @@ function DetailsPanel({ routes, selectedLanguage, t }) {
         {mainRoutes.map((route) => (
           <div key={route.id} className="rounded-[18px] bg-[#F6F8FB] p-3">
             <h3 className="text-[15px] font-bold text-[#0E2841]">{route.name}</h3>
+            <InstitutionAltName name={route.name} selectedLanguage={selectedLanguage} />
             <div className="mt-3 grid gap-2 text-[13px] leading-5 text-[#1F2937]">
               <DetailRow label={t.dataSource} value={route.source || "-"} />
               <DetailRow label={t.phoneSource} value={route.phoneSource || "-"} />
@@ -1131,6 +1301,7 @@ function AlternativeRoutesPanel({ routes, selectedLanguage, t }) {
           <div key={route.id} className="rounded-[18px] border border-[#E5E7EB] bg-[#F6F8FB] p-3">
             <div className="flex flex-col gap-1">
               <p className="text-[18px] font-bold leading-snug tracking-[-0.025em] text-[#1F2937]">{route.name}</p>
+              <InstitutionAltName name={route.name} selectedLanguage={selectedLanguage} />
               <p className="text-[16px] font-semibold leading-6 text-[#0E2841]">
                 {formatAlternativePhone(route, selectedLanguage)}
               </p>
@@ -1166,7 +1337,7 @@ function Field({ label, children }) {
   );
 }
 
-function SelectInput({ label, value, options, onChange }) {
+function SelectInput({ label, value, options, onChange, selectedLanguage }) {
   return (
     <Field label={label}>
       <select
@@ -1176,12 +1347,99 @@ function SelectInput({ label, value, options, onChange }) {
       >
         {options.map((option) => (
           <option key={option} value={option}>
-            {option}
+            {getLocalizedOptionLabel(option, selectedLanguage)}
           </option>
         ))}
       </select>
     </Field>
   );
+}
+
+function getLocalizedOptionLabel(option, language) {
+  return optionLabelCopy[language]?.[option] ?? optionLabelCopy.한국어?.[option] ?? option;
+}
+
+function formatReviewFieldValue(field, user, selectedLanguage) {
+  if (field === "needs") {
+    return (user.needs ?? []).map((need) => getLocalizedOptionLabel(need, selectedLanguage)).join(", ");
+  }
+
+  return getLocalizedOptionLabel(user[field], selectedLanguage);
+}
+
+const institutionRomanizedNames = {
+  서울특별시남부교육지원청: "Seoul-teukbyeolsi Nambu Gyoyukjiwoncheong",
+  서울홍파초등학교: "Seoul Hongpa Chodeung Hakgyo",
+  서울구로초등학교: "Seoul Guro Chodeung Hakgyo",
+  서울구로남초등학교: "Seoul Guronam Chodeung Hakgyo",
+  서울대동초등학교: "Seoul Daedong Chodeung Hakgyo",
+  서울도신초등학교: "Seoul Dosin Chodeung Hakgyo",
+  서울동구로초등학교: "Seoul Dongguro Chodeung Hakgyo",
+  서울문성초등학교: "Seoul Munseong Chodeung Hakgyo",
+  서울시흥초등학교: "Seoul Siheung Chodeung Hakgyo",
+  서울신구로초등학교: "Seoul Singuro Chodeung Hakgyo",
+  서울신대림초등학교: "Seoul Sindaerim Chodeung Hakgyo",
+  서울신영초등학교: "Seoul Sinyeong Chodeung Hakgyo",
+  서울영림초등학교: "Seoul Yeongnim Chodeung Hakgyo",
+  서울영일초등학교: "Seoul Yeongil Chodeung Hakgyo",
+  서울정심초등학교: "Seoul Jeongsim Chodeung Hakgyo",
+  서울광희초등학교: "Seoul Gwanghui Chodeung Hakgyo",
+  서울삼광초등학교: "Seoul Samgwang Chodeung Hakgyo",
+  서울용암초등학교: "Seoul Yongam Chodeung Hakgyo",
+  서울이태원초등학교: "Seoul Itaewon Chodeung Hakgyo",
+  서울충무초등학교: "Seoul Chungmu Chodeung Hakgyo",
+  서울방화초등학교: "Seoul Banghwa Chodeung Hakgyo",
+  서울교육대학교부설초등학교: "Seoul Gyoyukdaehakgyo Buseol Chodeung Hakgyo",
+  서울문창초등학교: "Seoul Munchang Chodeung Hakgyo",
+  서울동명초등학교: "Seoul Dongmyeong Chodeung Hakgyo",
+  서울성수초등학교: "Seoul Seongsu Chodeung Hakgyo",
+  서울신양초등학교: "Seoul Sinyang Chodeung Hakgyo",
+  서울용마초등학교: "Seoul Yongma Chodeung Hakgyo",
+  선정중학교: "Seonjeong Jung Hakgyo",
+  구로중학교: "Guro Jung Hakgyo",
+  대림중학교: "Daerim Jung Hakgyo",
+  오산중학교: "Osan Jung Hakgyo",
+  한양중학교: "Hanyang Jung Hakgyo",
+  광장중학교: "Gwangjang Jung Hakgyo",
+  덕일전자공업고등학교: "Deogil Jeonja Gongeop Godeung Hakgyo",
+  대원여자고등학교: "Daewon Yeoja Godeung Hakgyo",
+  대일관광고등학교: "Daeil Gwangwang Godeung Hakgyo",
+  서울관광고등학교: "Seoul Gwangwang Godeung Hakgyo",
+  선정고등학교: "Seonjeong Godeung Hakgyo",
+  해성국제컨벤션고등학교: "Haeseong Gukje Convention Godeung Hakgyo",
+  "지구촌학교(초)": "Jiguchon Hakgyo (Cho)",
+  "지구촌학교(중)": "Jiguchon Hakgyo (Jung)",
+  "여명학교(중)": "Yeomyeong Hakgyo (Jung)",
+  서울다솜관광고등학교: "Seoul Dasom Gwangwang Godeung Hakgyo",
+  서울구로남초등학교병설유치원: "Seoul Guronam Chodeung Hakgyo Byeongseol Yuchiwon",
+  서울대동초등학교병설유치원: "Seoul Daedong Chodeung Hakgyo Byeongseol Yuchiwon",
+  서울영림초등학교병설유치원: "Seoul Yeongnim Chodeung Hakgyo Byeongseol Yuchiwon",
+  "서울 남유치원": "Seoul Nam Yuchiwon",
+  우성유치원: "Useong Yuchiwon",
+  봄샘유치원: "Bomsaem Yuchiwon",
+  서울사근초등학교병설유치원: "Seoul Sageun Chodeung Hakgyo Byeongseol Yuchiwon",
+  슬기유치원: "Seulgi Yuchiwon",
+  구로구가족센터: "Guro-gu Gajok Center",
+  영등포구가족센터: "Yeongdeungpo-gu Gajok Center",
+  금천구가족센터: "Geumcheon-gu Gajok Center",
+  구로구청소년상담복지센터: "Guro-gu Cheongsonyeon Sangdam Bokji Center",
+  금천구청소년상담복지센터: "Geumcheon-gu Cheongsonyeon Sangdam Bokji Center",
+  "남부 Wee센터": "Nambu Wee Center",
+  구로진로직업체험지원센터: "Guro Jinro Jigeop Cheheom Jiwon Center",
+  영등포진로직업체험지원센터: "Yeongdeungpo Jinro Jigeop Cheheom Jiwon Center",
+  금천진로직업체험지원센터: "Geumcheon Jinro Jigeop Cheheom Jiwon Center",
+};
+
+function getInstitutionAltName(name, selectedLanguage) {
+  if (selectedLanguage === "한국어") return "";
+  return institutionRomanizedNames[name] ?? "";
+}
+
+function InstitutionAltName({ name, selectedLanguage }) {
+  const altName = getInstitutionAltName(name, selectedLanguage);
+  if (!altName) return null;
+
+  return <p className="mt-0.5 text-[12px] font-semibold leading-4 text-[#64748B]">{altName}</p>;
 }
 
 function Badge({ children }) {
@@ -1755,15 +2013,19 @@ function buildNextActions(user, language) {
 
 function buildInquiryMessages(user, route, language) {
   const routeName = route?.name ?? "문의 기관";
-  const mainNeed = (user.needs ?? []).slice(0, 2).join(", ") || "필요한 도움";
-  const korean = `안녕하세요. 저는 ${user.region}에 거주하는 ${user.age}세 학생 보호자입니다. 현재 상태는 ${user.enrollmentStatus}이고, 한국어 수준은 ${user.koreanLevel}입니다. ${routeName}에서 ${mainNeed} 관련 상담을 받을 수 있는지 문의드립니다.`;
+  const koreanNeed = (user.needs ?? []).slice(0, 2).join(", ") || "필요한 도움";
+  const localizedRegion = getLocalizedOptionLabel(user.region, language);
+  const localizedSchoolStatus = getLocalizedOptionLabel(user.enrollmentStatus, language);
+  const localizedKoreanLevel = getLocalizedOptionLabel(user.koreanLevel, language);
+  const localizedNeeds = getLocalizedNeedLabels(user.needs, language);
+  const korean = `안녕하세요. 저는 ${user.region}에 거주하는 ${user.age}세 학생 보호자입니다. 현재 상태는 ${user.enrollmentStatus}이고, 한국어 수준은 ${user.koreanLevel}입니다. ${routeName}에서 ${koreanNeed} 관련 상담을 받을 수 있는지 문의드립니다.`;
 
   const translatedByLanguage = {
     한국어: korean,
-    English: `Hello. I am the guardian of a ${user.age}-year-old student living in ${user.region}. The current school status is "${user.enrollmentStatus}", and the Korean level is "${user.koreanLevel}". I would like to ask whether ${routeName} can provide guidance related to ${mainNeed}.`,
-    中文: `您好。我是住在${user.region}的${user.age}岁学生监护人。当前学校状态是“${user.enrollmentStatus}”，韩语水平是“${user.koreanLevel}”。想咨询${routeName}是否可以提供与${mainNeed}相关的 안내。`,
-    "Tiếng Việt": `Xin chào. Tôi là phụ huynh của học sinh ${user.age} tuổi đang sống tại ${user.region}. Tình trạng hiện tại là "${user.enrollmentStatus}" và trình độ tiếng Hàn là "${user.koreanLevel}". Tôi muốn hỏi ${routeName} có thể tư vấn về ${mainNeed} hay không.`,
-    Русский: `Здравствуйте. Я родитель ученика ${user.age} лет, проживающего в ${user.region}. Текущий школьный статус: "${user.enrollmentStatus}", уровень корейского: "${user.koreanLevel}". Хотелось бы узнать, может ли ${routeName} проконсультировать по вопросам: ${mainNeed}.`,
+    English: `Hello. I am the guardian of a ${user.age}-year-old student living in ${localizedRegion}. The current school status is "${localizedSchoolStatus}", and the Korean level is "${localizedKoreanLevel}". I would like to ask whether ${routeName} can provide guidance related to ${localizedNeeds}.`,
+    中文: `您好。我是住在${localizedRegion}的${user.age}岁学生监护人。当前学校状态是“${localizedSchoolStatus}”，韩语水平是“${localizedKoreanLevel}”。想咨询${routeName}是否可以提供与${localizedNeeds}相关的咨询。`,
+    "Tiếng Việt": `Xin chào. Tôi là phụ huynh của học sinh ${user.age} tuổi đang sống tại ${localizedRegion}. Tình trạng hiện tại là "${localizedSchoolStatus}" và trình độ tiếng Hàn là "${localizedKoreanLevel}". Tôi muốn hỏi ${routeName} có thể tư vấn về ${localizedNeeds} hay không.`,
+    Русский: `Здравствуйте. Я родитель ученика ${user.age} лет, проживающего в ${localizedRegion}. Текущий школьный статус: "${localizedSchoolStatus}", уровень корейского: "${localizedKoreanLevel}". Хотелось бы узнать, может ли ${routeName} проконсультировать по вопросам: ${localizedNeeds}.`,
   };
 
   const office = route?.educationOfficePhone
@@ -1777,4 +2039,10 @@ function buildInquiryMessages(user, route, language) {
       translated: translatedByLanguage[language] ?? translatedByLanguage.한국어,
     },
   ];
+}
+
+function getLocalizedNeedLabels(needs, language) {
+  const labels = (needs ?? []).slice(0, 2).map((need) => getLocalizedOptionLabel(need, language));
+  if (labels.length > 0) return labels.join(", ");
+  return getLocalizedOptionLabel("필요한 도움", language);
 }

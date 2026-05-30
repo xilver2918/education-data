@@ -1,10 +1,10 @@
 export const translations = {
   한국어: {
-    heroKicker: "공공데이터 기반 교육지원 매칭",
-    appTitle: "다국어 문의기관 안내 플랫폼",
+    heroKicker: "중도입국 학생 초기적응을 위한 지원경로 추천 플랫폼",
+    appTitle: "이: 음",
     serviceScope: "서울 구로구·영등포구·금천구 권역",
     serviceDescription:
-      "이주배경학생과 보호자가 입국 초기 공교육 문의처를 더 쉽게 확인할 수 있도록 안내합니다.",
+      "중도입국학생과 보호자가 입국 초기 공교육 문의처를 더 쉽게 확인할 수 있도록 안내합니다.",
     currentInput: "현재 입력",
     demoTitle: "프로토타입 시연용",
     demoDescription: "아래 시나리오는 발표자가 빠르게 흐름을 보여주기 위한 예시입니다.",
@@ -64,11 +64,11 @@ export const translations = {
     noResult: "추천 결과를 준비 중입니다.",
   },
   English: {
-    heroKicker: "Public-data education support matching",
-    appTitle: "Multilingual Support Contact Guide",
+    heroKicker: "Support-path recommendation platform for newly arrived students' initial adaptation",
+    appTitle: "이: 음",
     serviceScope: "Seoul Guro, Yeongdeungpo, Geumcheon area",
     serviceDescription:
-      "This guide helps newly arrived students and guardians find public education offices and institutions to contact first.",
+      "This guide helps newly arrived students and guardians find public education offices and institutions during the initial adaptation period.",
     currentInput: "Current input",
     demoTitle: "Demo Scenario",
     demoDescription: "These scenarios are for prototype demonstration only.",
@@ -130,10 +130,10 @@ export const translations = {
     noResult: "Preparing recommendations.",
   },
   中文: {
-    heroKicker: "基于公共数据的教育支持匹配",
-    appTitle: "多语言咨询机构指南",
+    heroKicker: "中途入境学生初期适应支持路径推荐平台",
+    appTitle: "이: 음",
     serviceScope: "首尔九老区·永登浦区·衿川区范围",
-    serviceDescription: "帮助新入境学生和监护人找到可以先咨询的公共教育机构。",
+    serviceDescription: "帮助中途入境学生和监护人在入境初期更容易找到可先咨询的公共教育机构。",
     currentInput: "当前输入",
     demoTitle: "Demo Scenario",
     demoDescription: "以下场景仅用于原型演示。",
@@ -192,11 +192,11 @@ export const translations = {
     noResult: "正在准备推荐结果。",
   },
   "Tiếng Việt": {
-    heroKicker: "Ghép nối hỗ trợ giáo dục dựa trên dữ liệu công",
-    appTitle: "Hướng dẫn nơi liên hệ đa ngôn ngữ",
+    heroKicker: "Nền tảng gợi ý lộ trình hỗ trợ thích nghi ban đầu cho học sinh mới nhập cảnh",
+    appTitle: "이: 음",
     serviceScope: "Khu vực Guro, Yeongdeungpo, Geumcheon tại Seoul",
     serviceDescription:
-      "Hỗ trợ học sinh mới nhập cảnh và phụ huynh tìm cơ sở giáo dục công cần liên hệ trước.",
+      "Hỗ trợ học sinh mới nhập cảnh và phụ huynh dễ dàng tìm nơi cần liên hệ trong giai đoạn thích nghi ban đầu.",
     currentInput: "Thông tin hiện tại",
     demoTitle: "Demo Scenario",
     demoDescription: "Các tình huống này chỉ dùng để trình diễn nguyên mẫu.",
@@ -258,11 +258,11 @@ export const translations = {
     noResult: "Đang chuẩn bị kết quả gợi ý.",
   },
   Русский: {
-    heroKicker: "Подбор образовательной поддержки на основе открытых данных",
-    appTitle: "Многоязычный гид по учреждениям для обращения",
+    heroKicker: "Платформа рекомендаций маршрутов поддержки для первичной адаптации вновь прибывших учеников",
+    appTitle: "이: 음",
     serviceScope: "Районы Куро, Ёндынпхо и Кымчхон в Сеуле",
     serviceDescription:
-      "Помогает недавно прибывшим ученикам и родителям найти учреждения общественной образовательной поддержки, куда можно обратиться сначала.",
+      "Помогает вновь прибывшим ученикам и родителям в период первичной адаптации найти учреждения общественной образовательной поддержки, куда можно обратиться сначала.",
     currentInput: "Текущие данные",
     demoTitle: "Demo Scenario",
     demoDescription: "Эти сценарии используются только для демонстрации прототипа.",
